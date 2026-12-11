@@ -1,10 +1,14 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ужин к часу</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <main><header><h1>Ужин к часу</h1><label>Время подачи <input id="serving" type="time" required></label></header>
 <div class="columns"><section><h2>Меню</h2><div id="dishes"></div><button id="add">+ Добавить блюдо</button>
 <details><summary>Настройки духовки</summary><div class="settings"><label>Разогрев, мин<input id="warmup" type="number" min="0" max="240" required></label>
 <label>Смена температуры, мин<input id="transition" type="number" min="0" max="240" required></label></div></details></section>
-<section class="schedule"><h2>План приготовления</h2><p id="status" role="status"></p><ol id="timeline"></ol></section></div></main>
-<script src="planner.js"></script><script src="app.js"></script></html>
+<section class="schedule"><h2>План приготовления</h2><p id="status" role="status"></p>
+<button id="begin" hidden>Начать готовить</button>
+<div id="cooking" hidden><div aria-live="polite"><small id="counter"></small><h3 id="current"></h3><p id="following"></p></div>
+<div class="controls"><button id="done">Шаг выполнен</button><button id="back">Назад</button><button id="stop">Закончить режим</button></div></div>
+<ol id="timeline"></ol></section></div></main>
+<script src="planner.js"></script><script src="app.js?v=2"></script></html>

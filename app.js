@@ -11,6 +11,34 @@ try {
     state = saved;
   }
 } catch {}
+let progress = null;
+try { progress = JSON.parse(localStorage.getItem('oven-progress')); } catch {}
+let signature = '';
+function showProgress() {
+  const rows = [...byId('timeline').children];
+  const active = progress?.signature === signature && Number.isInteger(progress.index) &&
+    progress.index >= 0 && progress.index <= rows.length && rows.length > 0;
+  const index = active ? progress.index : -1;
+  byId('begin').hidden = active || !rows.length;
+  byId('cooking').hidden = !active;
+  rows.forEach((row, i) => row.classList.toggle('completed', i < index));
+  if (!active) return;
+  const describe = row => row.firstChild.textContent + ' · ' + row.lastChild.textContent;
+  byId('counter').textContent = index === rows.length ? 'Все шаги выполнены' : 'Шаг ' + (index + 1) + ' из ' + rows.length;
+  byId('current').textContent = rows[index] ? describe(rows[index]) : 'Ужин подан';
+  byId('following').textContent = rows[index + 1] ? 'Затем: ' + describe(rows[index + 1]) : '';
+  byId('done').hidden = index === rows.length;
+  byId('back').disabled = index === 0;
+}
+function setProgress(index) {
+  progress = index === null ? null : {signature, index};
+  try { localStorage.setItem('oven-progress', JSON.stringify(progress)); } catch {}
+  showProgress();
+}
+byId('begin').onclick = () => setProgress(0);
+byId('done').onclick = () => setProgress(progress.index + 1);
+byId('back').onclick = () => setProgress(progress.index - 1);
+byId('stop').onclick = () => setProgress(null);
 function refresh() {
   const timeline = byId('timeline'), status = byId('status');
   timeline.replaceChildren();
@@ -41,6 +69,9 @@ function refresh() {
     status.className = 'issue';
     status.textContent = error.message;
   }
+  signature = JSON.stringify(state);
+  if (progress && progress.signature !== signature) setProgress(null);
+  else showProgress();
 }
 function renderMenu() {
   byId('dishes').replaceChildren();
